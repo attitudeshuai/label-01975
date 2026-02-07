@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zcps.school.mapper.ClassInfoMapper">
+
+    <select id="selectClassPage" resultType="com.zcps.school.entity.ClassInfo">
+        SELECT c.*, t.name as teacher_name
+        FROM class_info c
+        LEFT JOIN teacher t ON c.teacher_id = t.id
+        <where>
+            <if test="grade != null">
+                AND c.grade = #{grade}
+            </if>
+            <if test="className != null and className != ''">
+                AND c.class_name LIKE CONCAT('%', #{className}, '%')
+            </if>
+        </where>
+        ORDER BY c.grade, c.class_no
+    </select>
+
+    <select id="selectAllWithTeacher" resultType="com.zcps.school.entity.ClassInfo">
+        SELECT c.*, t.name as teacher_name
+        FROM class_info c
+        LEFT JOIN teacher t ON c.teacher_id = t.id
+        ORDER BY c.grade, c.class_no
+    </select>
+
+</mapper>

@@ -1,0 +1,127 @@
+services:
+  # ===== MySQL 数据库 =====
+  mysql:
+    image: mysql:8.0
+    platform: linux/arm64
+    container_name: school-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: school_db
+      MYSQL_USER: school
+      MYSQL_PASSWORD: school123456
+      TZ: Asia/Shanghai
+      LANG: C.UTF-8
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --init-connect=SET NAMES utf8mb4
+      - --skip-character-set-client-handshake
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - school-network
+
+  # ===== 后端服务 =====
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      platforms:
+        - linux/arm64
+    platform: linux/arm64
+    container_name: school-backend
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/school_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: school
+      SPRING_DATASOURCE_PASSWORD: school123456
+      JWT_SECRET: zcps-school-admin-secret-key-production-2024
+      MYBATIS_LOG: org.apache.ibatis.logging.nologging.NoLoggingImpl
+      LOG_LEVEL: WARN
+      APP_LOG_LEVEL: INFO
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - school-network
+
+  # ===== 管理后台前端 =====
+  frontend-admin:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+      platforms:
+        - linux/arm64
+    platform: linux/arm64
+    container_name: school-frontend-admin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - school-network
+
+  # ===== 家长端前端 =====
+  frontend-parent:
+    build:
+      context: ./frontend-parent
+      dockerfile: Dockerfile
+      platforms:
+        - linux/arm64
+    platform: linux/arm64
+    container_name: school-frontend-parent
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - school-network
+
+  # ===== 学生端前端 =====
+  frontend-student:
+    build:
+      context: ./frontend-student
+      dockerfile: Dockerfile
+      platforms:
+        - linux/arm64
+    platform: linux/arm64
+    container_name: school-frontend-student
+    restart: unless-stopped
+    ports:
+      - "8083:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - school-network
+
+volumes:
+  mysql_data:
+
+networks:
+  school-network:
+    driver: bridge

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zcps.school.mapper.CourseScheduleMapper">
+
+    <select id="selectByClassId" resultType="com.zcps.school.entity.CourseSchedule">
+        SELECT cs.*, c.class_name, co.course_name, t.name as teacher_name
+        FROM course_schedule cs
+        LEFT JOIN class_info c ON cs.class_id = c.id
+        LEFT JOIN course co ON cs.course_id = co.id
+        LEFT JOIN teacher t ON cs.teacher_id = t.id
+        WHERE cs.class_id = #{classId}
+        <if test="semester != null and semester != ''">
+            AND cs.semester = #{semester}
+        </if>
+        ORDER BY cs.week_day, cs.section
+    </select>
+
+</mapper>

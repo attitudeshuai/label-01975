@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zcps.school.mapper.SchoolCalendarMapper">
+
+    <select id="selectBySemester" resultType="com.zcps.school.entity.SchoolCalendar">
+        SELECT * FROM school_calendar
+        <where>
+            <if test="semester != null and semester != ''">
+                AND semester = #{semester}
+            </if>
+        </where>
+        ORDER BY event_date ASC
+    </select>
+
+</mapper>

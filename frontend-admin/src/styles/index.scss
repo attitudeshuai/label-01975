@@ -1,0 +1,99 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+// 主题色变量
+:root {
+  --primary-color: #409eff;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+  --bg-color: #f0f2f5;
+  --header-bg: linear-gradient(135deg, #1a4b8c 0%, #2d6dbd 50%, #409eff 100%);
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+// 表格样式
+.el-table {
+  --el-table-header-bg-color: #fafafa;
+}
+
+// 卡片样式
+.page-card {
+  margin: 16px;
+  
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+// 页面容器
+.page-container {
+  height: 100%;
+  padding: 0 !important;
+}
+
+// 让表格占满宽度
+.el-table {
+  width: 100% !important;
+  
+  .el-table__header,
+  .el-table__body {
+    width: 100% !important;
+  }
+}
+
+// 搜索表单样式
+.search-form {
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #ebeef5;
+  
+  .el-form-item {
+    margin-bottom: 0;
+    margin-right: 16px;
+  }
+  
+  .el-input,
+  .el-select {
+    width: 180px;
+  }
+  
+  .el-form-item__label {
+    font-weight: 500;
+    color: #606266;
+  }
+}
+
+// 分页样式
+.pagination-wrapper {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
