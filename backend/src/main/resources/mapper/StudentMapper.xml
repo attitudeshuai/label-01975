@@ -25,5 +25,28 @@
         WHERE class_id = #{classId} AND status = 0
         ORDER BY student_no
     </select>
+    
+    <select id="selectStudentDetail" resultType="com.zcps.school.entity.Student">
+        SELECT s.*, 
+               c.class_name,
+               c.grade,
+               t.name as teacher_name
+        FROM student s
+        LEFT JOIN class_info c ON s.class_id = c.id
+        LEFT JOIN teacher t ON c.teacher_id = t.id
+        WHERE s.id = #{id}
+    </select>
+    
+    <select id="selectStudentByParentPhone" resultType="com.zcps.school.entity.Student">
+        SELECT s.*, 
+               c.class_name,
+               c.grade,
+               t.name as teacher_name
+        FROM student s
+        LEFT JOIN class_info c ON s.class_id = c.id
+        LEFT JOIN teacher t ON c.teacher_id = t.id
+        WHERE s.parent_phone = #{parentPhone}
+        LIMIT 1
+    </select>
 
 </mapper>

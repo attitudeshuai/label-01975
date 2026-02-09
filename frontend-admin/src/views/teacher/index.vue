@@ -162,7 +162,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { getTeacherList, createTeacher, updateTeacher, deleteTeacher } from '@/api/teacher'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -229,12 +229,18 @@ const handleAdd = () => {
   dialogTitle.value = '新增教师'
   form.value = { gender: 1, status: 0 }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleEdit = (row) => {
   dialogTitle.value = '编辑教师'
   form.value = { ...row }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleDelete = (row) => {

@@ -98,7 +98,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { getScheduleByClass, createSchedule, updateSchedule, deleteSchedule } from '@/api/schedule'
 import { getAllClasses } from '@/api/class'
 import { getAllCourses } from '@/api/course'
@@ -176,6 +176,9 @@ const handleAdd = () => {
     semester: selectedSemester.value
   }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleCellClick = (weekDay, section) => {
@@ -195,6 +198,9 @@ const handleCellClick = (weekDay, section) => {
     }
   }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleDeleteSchedule = () => {

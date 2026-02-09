@@ -40,15 +40,20 @@ public class NoticeController {
     }
 
     /**
-     * 发布公告
+     * 新增公告
      */
     @PostMapping
     public Result<?> save(@RequestBody Notice notice, HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");
         notice.setPublisherId(userId);
-        notice.setStatus(0); // 默认草稿
+        // 如果前端传入了status=1，则为发布状态；否则为草稿
+        if (notice.getStatus() == null || notice.getStatus() != 1) {
+            notice.setStatus(0); // 默认草稿
+        } else {
+            notice.setPublishTime(java.time.LocalDateTime.now()); // 发布时设置发布时间
+        }
         noticeService.save(notice);
-        return Result.success("保存成功");
+        return Result.success(notice.getStatus() == 1 ? "发布成功" : "保存成功");
     }
 
     /**

@@ -5,6 +5,7 @@ import com.zcps.school.common.PageResult;
 import com.zcps.school.common.Result;
 import com.zcps.school.entity.Student;
 import com.zcps.school.entity.User;
+import com.zcps.school.mapper.StudentMapper;
 import com.zcps.school.service.StudentService;
 import com.zcps.school.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -24,6 +25,9 @@ public class StudentController {
     private StudentService studentService;
     
     @Autowired
+    private StudentMapper studentMapper;
+    
+    @Autowired
     private UserService userService;
 
     @GetMapping("/list")
@@ -38,7 +42,8 @@ public class StudentController {
 
     @GetMapping("/{id}")
     public Result<Student> getById(@PathVariable Long id) {
-        return Result.success(studentService.getById(id));
+        // 返回包含班级和班主任信息的学生详情
+        return Result.success(studentMapper.selectStudentDetail(id));
     }
 
     @PostMapping
@@ -67,7 +72,7 @@ public class StudentController {
     }
 
     /**
-     * 学生端 - 获取当前登录学生的信息
+     * 学生端 - 获取当前登录学生的信息（包含班级和班主任）
      */
     @GetMapping("/my-info")
     public Result<Student> getMyInfo(HttpServletRequest request) {
@@ -75,11 +80,14 @@ public class StudentController {
         User user = userService.getById(userId);
         
         if (user != null) {
-            // 通过用户名(学号)查找学生
+            // 通过用户名(学号)查找学生，获取包含班级和班主任信息的详情
             Student student = studentService.getOne(new LambdaQueryWrapper<Student>()
                     .eq(Student::getStudentNo, user.getUsername())
                     .last("LIMIT 1"));
-            return Result.success(student);
+            if (student != null) {
+                // 获取详细信息
+                return Result.success(studentMapper.selectStudentDetail(student.getId()));
+            }
         }
         return Result.success(null);
     }

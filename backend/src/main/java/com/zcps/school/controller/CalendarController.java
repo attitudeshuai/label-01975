@@ -1,5 +1,6 @@
 package com.zcps.school.controller;
 
+import com.zcps.school.common.PageResult;
 import com.zcps.school.common.Result;
 import com.zcps.school.entity.SchoolCalendar;
 import com.zcps.school.service.SchoolCalendarService;
@@ -19,7 +20,16 @@ public class CalendarController {
     private SchoolCalendarService calendarService;
 
     @GetMapping("/list")
-    public Result<List<SchoolCalendar>> list(@RequestParam(required = false) String semester) {
+    public Result<PageResult<SchoolCalendar>> list(
+            @RequestParam(defaultValue = "1") Integer pageNum,
+            @RequestParam(defaultValue = "10") Integer pageSize,
+            @RequestParam(required = false) String semester,
+            @RequestParam(required = false) Integer eventType) {
+        return Result.success(calendarService.getPage(pageNum, pageSize, semester, eventType));
+    }
+    
+    @GetMapping("/semester")
+    public Result<List<SchoolCalendar>> getBySemester(@RequestParam(required = false) String semester) {
         return Result.success(calendarService.getBySemester(semester));
     }
 

@@ -16,4 +16,14 @@ public interface StudentMapper extends BaseMapper<Student> {
                                       @Param("classId") Long classId, @Param("status") Integer status);
     
     List<Student> selectByClassId(@Param("classId") Long classId);
+    
+    /**
+     * 根据学生ID查询详情（包含班级、班主任信息）
+     */
+    Student selectStudentDetail(@Param("id") Long id);
+    
+    /**
+     * 根据家长手机号查询学生详情
+     */
+    Student selectStudentByParentPhone(@Param("parentPhone") String parentPhone);
 }

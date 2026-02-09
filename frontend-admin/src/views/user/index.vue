@@ -112,7 +112,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { getUserList, createUser, updateUser, deleteUser, resetPassword } from '@/api/user'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -177,12 +177,18 @@ const handleAdd = () => {
   dialogTitle.value = '新增用户'
   form.value = { status: 1, role: 'TEACHER' }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleEdit = (row) => {
   dialogTitle.value = '编辑用户'
   form.value = { ...row }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleResetPassword = (row) => {

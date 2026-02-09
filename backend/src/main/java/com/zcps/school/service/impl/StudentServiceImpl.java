@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zcps.school.common.PageResult;
+import com.zcps.school.entity.ClassInfo;
 import com.zcps.school.entity.Student;
 import com.zcps.school.entity.User;
 import com.zcps.school.mapper.StudentMapper;
@@ -17,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -48,10 +50,10 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
     public void saveStudent(Student student) {
         boolean isNew = student.getId() == null;
         
-        // 生成学号（新增时）
+        // 生成学号（新增时）- 格式：入学年份(4位) + 年级代码(2位) + 班级号(2位) + 学生序号(2位)
+        // 例如：2024010101 表示2024年入学，1年级1班的第1位学生
         if (isNew && StrUtil.isBlank(student.getStudentNo())) {
-            Long count = this.count();
-            student.setStudentNo(String.format("STU%06d", count + 1));
+            student.setStudentNo(generateStudentNo(student));
         }
         
         // 新增学生时，自动创建用户账号
@@ -82,6 +84,34 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         if (student.getClassId() != null) {
             classInfoService.updateStudentCount(student.getClassId());
         }
+    }
+    
+    /**
+     * 生成学号
+     * 格式：入学年份(4位) + 年级代码(2位) + 班级号(2位) + 学生序号(2位)
+     * 例如：2024010101 表示2024年入学，1年级1班的第1位学生
+     */
+    private String generateStudentNo(Student student) {
+        // 获取入学年份，如果没有设置入学日期，则使用当前年份
+        int enrollYear;
+        if (student.getEnrollDate() != null) {
+            enrollYear = student.getEnrollDate().getYear();
+        } else {
+            enrollYear = LocalDate.now().getYear();
+        }
+        
+        // 获取班级信息
+        ClassInfo classInfo = classInfoService.getById(student.getClassId());
+        int grade = classInfo != null ? classInfo.getGrade() : 1;
+        int classNo = classInfo != null ? classInfo.getClassNo() : 1;
+        
+        // 查询该班级已有学生数量，作为序号基础
+        Long countInClass = this.count(new LambdaQueryWrapper<Student>()
+                .eq(Student::getClassId, student.getClassId()));
+        int studentSeq = countInClass.intValue() + 1;
+        
+        // 生成学号：年份(4位) + 年级(2位) + 班级(2位) + 序号(2位)
+        return String.format("%d%02d%02d%02d", enrollYear, grade, classNo, studentSeq);
     }
     
     /**

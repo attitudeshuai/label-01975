@@ -83,4 +83,10 @@ public class Student {
     // 非数据库字段
     @TableField(exist = false)
     private String className;
+    
+    @TableField(exist = false)
+    private Integer grade;
+    
+    @TableField(exist = false)
+    private String teacherName;
 }

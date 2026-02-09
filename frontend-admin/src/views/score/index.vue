@@ -110,7 +110,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { getScoreList, createScore, updateScore } from '@/api/score'
 import { getAllClasses } from '@/api/class'
 import { getAllCourses } from '@/api/course'
@@ -217,6 +217,9 @@ const handleAdd = () => {
   form.value = { examType: '期末考试', semester: '2025-2026-1', classId: null }
   dialogStudentList.value = []
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleEdit = (row) => {
@@ -224,6 +227,9 @@ const handleEdit = (row) => {
   form.value = { ...row }
   dialogStudentList.value = []
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const submitForm = async () => {

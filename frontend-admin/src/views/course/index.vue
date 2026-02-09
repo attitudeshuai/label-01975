@@ -92,7 +92,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { getCourseList, createCourse, updateCourse, deleteCourse } from '@/api/course'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -147,12 +147,18 @@ const handleAdd = () => {
   dialogTitle.value = '新增课程'
   form.value = { courseType: 0, credit: 1 }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleEdit = (row) => {
   dialogTitle.value = '编辑课程'
   form.value = { ...row }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleDelete = (row) => {

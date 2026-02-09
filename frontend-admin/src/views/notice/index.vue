@@ -108,7 +108,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { getNoticeList, createNotice, updateNotice, deleteNotice, publishNotice, getNoticeById } from '@/api/notice'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -176,12 +176,18 @@ const handleAdd = () => {
   dialogTitle.value = '发布公告'
   form.value = { type: 0 }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleEdit = (row) => {
   dialogTitle.value = '编辑公告'
   form.value = { ...row }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleView = async (row) => {

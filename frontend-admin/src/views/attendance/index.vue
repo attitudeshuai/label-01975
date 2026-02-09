@@ -154,7 +154,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { getAttendanceList, createAttendanceBatch, getAttendanceStatistics } from '@/api/attendance'
 import { getAllClasses } from '@/api/class'
 import { getStudentsByClass } from '@/api/student'
@@ -268,6 +268,9 @@ const handleAdd = () => {
   form.value = { classId: null, attendanceDate: dayjs().format('YYYY-MM-DD') }
   formStudentList.value = []
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleFormClassChange = async (classId) => {

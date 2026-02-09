@@ -104,7 +104,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { getClassList, createClass, updateClass, deleteClass } from '@/api/class'
 import { getAllTeachers } from '@/api/teacher'
 import { getStudentsByClass } from '@/api/student'
@@ -186,12 +186,18 @@ const handleAdd = () => {
   dialogTitle.value = '新增班级'
   form.value = {}
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleEdit = (row) => {
   dialogTitle.value = '编辑班级'
   form.value = { ...row }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleDelete = (row) => {

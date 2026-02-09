@@ -37,9 +37,12 @@ public class ActivityController {
     public Result<?> save(@RequestBody Activity activity, HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");
         activity.setPublisherId(userId);
-        activity.setStatus(0);
+        // 如果前端传入了status=1，则为发布状态；否则为草稿
+        if (activity.getStatus() == null || activity.getStatus() != 1) {
+            activity.setStatus(0);
+        }
         activityService.save(activity);
-        return Result.success("新增成功");
+        return Result.success(activity.getStatus() == 1 ? "发布成功" : "保存成功");
     }
 
     @PutMapping("/{id}")
@@ -47,6 +50,14 @@ public class ActivityController {
         activity.setId(id);
         activityService.updateById(activity);
         return Result.success("修改成功");
+    }
+
+    @PutMapping("/{id}/publish")
+    public Result<?> publish(@PathVariable Long id) {
+        Activity activity = activityService.getById(id);
+        activity.setStatus(1);
+        activityService.updateById(activity);
+        return Result.success("发布成功");
     }
 
     @DeleteMapping("/{id}")

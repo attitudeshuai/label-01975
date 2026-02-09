@@ -22,6 +22,7 @@
             placeholder="请输入用户名"
             prefix-icon="User"
             size="large"
+            autocomplete="username"
           />
         </el-form-item>
         <el-form-item prop="password">
@@ -32,6 +33,7 @@
             prefix-icon="Lock"
             size="large"
             show-password
+            autocomplete="current-password"
             @keyup.enter="handleLogin"
           />
         </el-form-item>

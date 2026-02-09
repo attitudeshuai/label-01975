@@ -127,7 +127,8 @@
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="家长电话" prop="parentPhone">
-              <el-input v-model="form.parentPhone" placeholder="请输入家长电话" />
+              <el-input v-model="form.parentPhone" placeholder="请输入11位手机号" maxlength="11" />
+              <div class="form-tip" v-if="!form.id">此手机号将作为家长登录账号</div>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -154,7 +155,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { getStudentList, createStudent, updateStudent, deleteStudent } from '@/api/student'
 import { getAllClasses } from '@/api/class'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -181,12 +182,23 @@ const pagination = ref({
 
 const form = ref({})
 
+// 手机号验证
+const validatePhone = (rule, value, callback) => {
+  if (!value) {
+    callback(new Error('请输入家长电话'))
+  } else if (!/^1[3-9]\d{9}$/.test(value)) {
+    callback(new Error('请输入正确的11位手机号'))
+  } else {
+    callback()
+  }
+}
+
 const rules = {
   name: [{ required: true, message: '请输入姓名', trigger: 'blur' }],
   gender: [{ required: true, message: '请选择性别', trigger: 'change' }],
   classId: [{ required: true, message: '请选择班级', trigger: 'change' }],
   parentName: [{ required: true, message: '请输入家长姓名', trigger: 'blur' }],
-  parentPhone: [{ required: true, message: '请输入家长电话', trigger: 'blur' }]
+  parentPhone: [{ required: true, validator: validatePhone, trigger: 'blur' }]
 }
 
 const getStatusType = (status) => {
@@ -229,12 +241,18 @@ const handleAdd = () => {
   dialogTitle.value = '新增学生'
   form.value = { gender: 1, nation: '汉族', status: 0 }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleEdit = (row) => {
   dialogTitle.value = '编辑学生'
   form.value = { ...row }
   dialogVisible.value = true
+  nextTick(() => {
+    formRef.value?.clearValidate()
+  })
 }
 
 const handleDelete = (row) => {
@@ -291,5 +309,12 @@ onMounted(() => {
   .el-table {
     flex: 1;
   }
+}
+
+.form-tip {
+  font-size: 12px;
+  color: #e6a23c;
+  line-height: 1.5;
+  margin-top: 4px;
 }
 </style>
