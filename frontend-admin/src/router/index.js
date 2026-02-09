@@ -74,12 +74,6 @@ const routes = [
         meta: { title: '校园活动', icon: 'Trophy' }
       },
       {
-        path: 'calendar',
-        name: 'Calendar',
-        component: () => import('@/views/calendar/index.vue'),
-        meta: { title: '校历管理', icon: 'Calendar' }
-      },
-      {
         path: 'user',
         name: 'User',
         component: () => import('@/views/user/index.vue'),

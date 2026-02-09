@@ -40,10 +40,6 @@
           <el-icon><Flag /></el-icon>
           <span>校园活动</span>
         </el-menu-item>
-        <el-menu-item index="/calendar">
-          <el-icon><Calendar /></el-icon>
-          <span>校历查询</span>
-        </el-menu-item>
       </el-menu>
     </el-aside>
 

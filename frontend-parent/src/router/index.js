@@ -53,12 +53,6 @@ const routes = [
         name: 'Activity',
         component: () => import('@/views/activity/index.vue'),
         meta: { title: '校园活动', icon: 'Flag' }
-      },
-      {
-        path: 'calendar',
-        name: 'Calendar',
-        component: () => import('@/views/calendar/index.vue'),
-        meta: { title: '校历查询', icon: 'DateRange' }
       }
     ]
   }

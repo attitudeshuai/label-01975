@@ -13,7 +13,6 @@
         <el-menu-item index="/attendance"><el-icon><Clock /></el-icon><span>考勤记录</span></el-menu-item>
         <el-menu-item index="/notice"><el-icon><Bell /></el-icon><span>通知公告</span></el-menu-item>
         <el-menu-item index="/activity"><el-icon><Flag /></el-icon><span>校园活动</span></el-menu-item>
-        <el-menu-item index="/calendar"><el-icon><Calendar /></el-icon><span>校历</span></el-menu-item>
       </el-menu>
     </el-aside>
 

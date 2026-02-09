@@ -10,8 +10,7 @@
 
 ```bash
 # 克隆项目后，进入项目根目录
-cd 1975
-
+确保进入根目录
 # 构建并启动所有服务
 docker-compose up --build -d
 

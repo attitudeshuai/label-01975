@@ -50,9 +50,6 @@
         </el-form-item>
       </el-form>
       
-      <div class="login-footer">
-        <p>默认账号：admin / 123456</p>
-      </div>
     </div>
   </div>
 </template>
@@ -70,8 +67,8 @@ const formRef = ref(null)
 const loading = ref(false)
 
 const form = ref({
-  username: 'admin',
-  password: '123456'
+  username: '',
+  password: ''
 })
 
 const rules = {
@@ -209,13 +206,4 @@ const handleLogin = async () => {
   }
 }
 
-.login-footer {
-  text-align: center;
-  margin-top: 20px;
-  
-  p {
-    font-size: 12px;
-    color: #909399;
-  }
-}
 </style>
