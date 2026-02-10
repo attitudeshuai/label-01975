@@ -65,7 +65,7 @@ public class TeacherController {
      */
     @DeleteMapping("/{id}")
     public Result<?> delete(@PathVariable Long id) {
-        teacherService.removeById(id);
+        teacherService.deleteTeacher(id);
         return Result.success("删除成功");
     }
 

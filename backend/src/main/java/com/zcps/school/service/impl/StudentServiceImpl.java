@@ -156,16 +156,34 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         
         Long classId = student.getClassId();
         Long userId = student.getUserId();
+        String parentPhone = student.getParentPhone();
+        String studentNo = student.getStudentNo();
         
         // 2. 删除学生记录
         this.removeById(id);
         
         // 3. 删除关联的学生用户账号
+        // 优先通过userId删除，如果没有userId则通过学号删除
         if (userId != null) {
             userMapper.deleteById(userId);
+        } else if (StrUtil.isNotBlank(studentNo)) {
+            userMapper.delete(new LambdaQueryWrapper<User>()
+                    .eq(User::getUsername, studentNo));
         }
         
-        // 4. 更新班级学生人数
+        // 4. 删除家长账号（如果没有其他孩子关联同一手机号）
+        if (StrUtil.isNotBlank(parentPhone)) {
+            // 检查是否还有其他学生使用同一家长手机号
+            Long otherChildrenCount = this.count(new LambdaQueryWrapper<Student>()
+                    .eq(Student::getParentPhone, parentPhone));
+            if (otherChildrenCount == 0) {
+                // 没有其他孩子了，删除家长账号
+                userMapper.delete(new LambdaQueryWrapper<User>()
+                        .eq(User::getUsername, parentPhone));
+            }
+        }
+        
+        // 5. 更新班级学生人数
         if (classId != null) {
             classInfoService.updateStudentCount(classId);
         }

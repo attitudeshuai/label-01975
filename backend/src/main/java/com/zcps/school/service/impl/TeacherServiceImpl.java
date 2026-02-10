@@ -85,4 +85,29 @@ public class TeacherServiceImpl extends ServiceImpl<TeacherMapper, Teacher> impl
         
         return user;
     }
+    
+    @Override
+    @Transactional
+    public void deleteTeacher(Long id) {
+        // 1. 获取教师信息
+        Teacher teacher = this.getById(id);
+        if (teacher == null) {
+            return;
+        }
+        
+        String teacherNo = teacher.getTeacherNo();
+        Long userId = teacher.getUserId();
+        
+        // 2. 删除教师记录
+        this.removeById(id);
+        
+        // 3. 删除关联的教师用户账号
+        // 优先通过userId删除，如果没有userId则通过工号删除
+        if (userId != null) {
+            userMapper.deleteById(userId);
+        } else if (StrUtil.isNotBlank(teacherNo)) {
+            userMapper.delete(new LambdaQueryWrapper<User>()
+                    .eq(User::getUsername, teacherNo));
+        }
+    }
 }
