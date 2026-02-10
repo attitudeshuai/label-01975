@@ -13,4 +13,9 @@ public interface StudentService extends IService<Student> {
     List<Student> getByClassId(Long classId);
     
     void saveStudent(Student student);
+    
+    /**
+     * 删除学生（同时删除关联的用户账号并更新班级人数）
+     */
+    void deleteStudent(Long id);
 }

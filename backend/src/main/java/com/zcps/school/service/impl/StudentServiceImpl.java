@@ -144,4 +144,30 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         
         return user;
     }
+    
+    @Override
+    @Transactional
+    public void deleteStudent(Long id) {
+        // 1. 获取学生信息
+        Student student = this.getById(id);
+        if (student == null) {
+            return;
+        }
+        
+        Long classId = student.getClassId();
+        Long userId = student.getUserId();
+        
+        // 2. 删除学生记录
+        this.removeById(id);
+        
+        // 3. 删除关联的学生用户账号
+        if (userId != null) {
+            userMapper.deleteById(userId);
+        }
+        
+        // 4. 更新班级学生人数
+        if (classId != null) {
+            classInfoService.updateStudentCount(classId);
+        }
+    }
 }
